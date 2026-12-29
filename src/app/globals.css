@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-poppins), sans-serif;
+  --font-display: var(--font-inter), sans-serif;
+  --color-paper: #f3f1f2;
+  --color-foot: #f8f7f8;
+  --ease-settle: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-pull-back: pull-back 2.2s var(--ease-settle) backwards;
+  --animate-sun-slide: sun-slide 2.2s var(--ease-settle) backwards;
+  --animate-title-rise: title-rise 1.9s var(--ease-settle) backwards;
+  --animate-fade-up: fade-up 0.9s var(--ease-settle) backwards;
+  --animate-nav-open: nav-open 1.3s 0.25s var(--ease-settle) backwards;
+  --animate-links-open: links-open 1.3s 0.25s var(--ease-settle) backwards;
+
+  @keyframes pull-back { from { transform: scale(1.25); } }
+  @keyframes sun-slide { from { transform: translateX(38vw) scale(0.8); } }
+  @keyframes title-rise { from { opacity: 0; transform: translateY(70%); } }
+  @keyframes fade-up { from { opacity: 0; transform: translateY(24px); } }
+  @keyframes nav-open { from { max-width: 480px; } }
+  @keyframes links-open { from { max-width: 0; opacity: 0; } }
+}
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Scroll-linked effects. Without support, or with reduced motion, content is simply static. */
+@keyframes reveal { from { opacity: 0; transform: translateY(48px); } }
+@keyframes drop-card { from { transform: translateY(-15.5vw); background-color: transparent; } 60% { background-color: #fff; } }
+@keyframes drop-photo { from { clip-path: inset(0 0 46% 0 round 2.5rem); } to { clip-path: inset(0 0 0 0 round 2.5rem); } }
+@keyframes drop-text { from, 40% { opacity: 0; } }
+@keyframes villas-rise { from { transform: none; } }
+@keyframes foot-slide { from { transform: translateY(calc(var(--u) * 15)); } }
+
+@keyframes card-rise { from { opacity: 0; transform: translateY(90px) scale(0.9); } }
+@keyframes photo-open { from { clip-path: inset(0 0 55% 0 round 2.5rem); } to { clip-path: inset(0 0 0 0 round 2.5rem); } }
+@keyframes photo-drift { from { transform: scale(1.22); } }
+
+/* The balcony villas and the footer panel move together, driven by the footer entering the screen. */
+body { timeline-scope: --foot; }
+
+@utility scroll-reveal {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports ((animation-timeline: view()) and (animation-range: entry)) {
+      animation: reveal auto ease-out backwards;
+      animation-timeline: view();
+      animation-range: entry 0% cover 25%;
+    }
+  }
+}
+
+@utility drop-scope { view-timeline: --drop block; }
+
+@utility drop-card {
+  @media (prefers-reduced-motion: no-preference) and (width >= 64rem) {
+    @supports ((animation-timeline: view()) and (animation-range: entry)) {
+      animation: drop-card auto linear backwards;
+      animation-timeline: --drop;
+      animation-range: cover 0% cover 32%;
+    }
+  }
+}
+
+@utility drop-photo {
+  @media (prefers-reduced-motion: no-preference) and (width >= 64rem) {
+    @supports ((animation-timeline: view()) and (animation-range: entry)) {
+      animation: drop-photo auto linear backwards;
+      animation-timeline: --drop;
+      animation-range: cover 0% cover 25%;
+    }
+  }
+}
+
+@utility drop-text {
+  @media (prefers-reduced-motion: no-preference) and (width >= 64rem) {
+    @supports ((animation-timeline: view()) and (animation-range: entry)) {
+      animation: drop-text auto linear backwards;
+      animation-timeline: --drop;
+      animation-range: cover 0% cover 25%;
+    }
+  }
+}
+
+@utility foot-scope { view-timeline: --foot block; }
+
+@utility villas-rise {
+  /* Resting state is the end of the move, so it also looks right without scroll animations. */
+  transform: translateY(calc(var(--u) * -9)) scale(1.5);
+  @media (prefers-reduced-motion: no-preference) {
+    @supports ((animation-timeline: view()) and (animation-range: entry)) {
+      animation: villas-rise auto linear backwards;
+      animation-timeline: --foot;
+      animation-range: entry-crossing 30% entry-crossing 100%;
+    }
+  }
+}
+
+@utility foot-slide {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports ((animation-timeline: view()) and (animation-range: entry)) {
+      animation: foot-slide auto linear backwards;
+      animation-timeline: --foot;
+      animation-range: entry-crossing 30% entry-crossing 100%;
+    }
+  }
+}
+
+/* Phone and tablet version of the property card drop: every card rises while its photo opens. */
+@utility card-rise {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports ((animation-timeline: view()) and (animation-range: entry)) {
+      animation: card-rise auto linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 75%;
+    }
+  }
+}
+
+@utility photo-open {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports ((animation-timeline: view()) and (animation-range: entry)) {
+      animation: photo-open auto linear backwards;
+      animation-timeline: view();
+      animation-range: entry 10% entry 110%;
+    }
+  }
+}
+
+@utility photo-drift {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports ((animation-timeline: view()) and (animation-range: entry)) {
+      animation: photo-drift auto linear backwards;
+      animation-timeline: view();
+      animation-range: cover 0% cover 60%;
+    }
+  }
+}
